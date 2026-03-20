@@ -1,0 +1,58 @@
+{
+    "height": 35,
+    "spacing": 10,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "hyprland/window"
+    ],
+    "modules-right": [
+        "cpu",
+        "temperature",
+        "memory",
+        "clock"
+    ],
+    "hyprland/workspaces": {
+        "format": "{name}: {icon}",
+        "format-icons": {
+            "1": "", // Icono de Spotify
+            "2": "󰙯", // Icono de Discord
+            "3": "󰈹", // Icono de LibreWolf
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": 3 // Para que siempre veas del 1 al 3
+        }
+    },
+    "hyprland/window": {
+        "format": "{title}",
+        "separate-outputs": true
+    },
+    "temperature": {
+        "interval": 2,
+        "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
+        "critical-threshold": 80,
+        "format": "TEMP: {temperatureC}°C ",
+        "format-critical": "CALIENTE: {temperatureC}°C ",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "interval": 2,
+        "input-filename": "temp1_input",
+        "tooltip": true
+    },
+    "clock": {
+        "timezone": "America/Argentina/Buenos_Aires",
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %d de %B}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "memory": {
+        "format": "RAM: {percentage}% | Swap: {swapPercentage}%",
+        "interval": 5,
+        "tooltip": true,
+        "tooltip-format": "Usado: {used:0.1f}GiB / Total: {total:0.1f}GiB"
+    }}
