@@ -1,0 +1,53 @@
+Te voy a dejar aca las cositas que necesitas
+
+Librerias:
+
+No tengo ni puta idea, llevo 3 dias con esta mrd, instalate drivers y si te falla alun programa preguntale a la IA
+
+Apps/Programas:
+
+Dunst = Notificaciones y avisos.
+Hyprpaper; Hyprland= necesarios para el manejo de pestañas y fondos de pantalla, sin Hyprpaper la mitad de la configuracion no te servira.
+wal/Python-Pywal= basicamente extrae los colores principales de tu fondo de pantalla, aunque sirve para otras cosas como aplicar paletas de colores predeterminadas.
+kitty/cualquier terminal= sin esto de poco te servira el hyprland
+navegador (preferiblemente librewolf)= muy necesario si quieres una pc funcional para multimedia o productividad
+mpv y paplay (opcional)= son lo que hace funcionar los avisos sonoros de las notificaciones de dunst, los scripts ya vienen incluidosen hyprland.conf, de nada
+pipewire; pipewire-pulse; cualquier otro pipewire que consideres util= sonido multimedia
+Thunar= navegador de archivos, a mi me salvo la vida, a vos te la salvara y se la salvara a los que te sigan
+VSCodium= antes usaba nano, pero esto es definitivamente menor, aun asi, instala nano, lo usaras para un par de cosas, esta cosa te permite trabajar casi cualquier lenguaje
+paru/yay= yay esta sobrevalorado, usa paru hdp
+waybar= esto es para manejar cosas como el uso y temp del cpu o uso de la ram, horario o workspaces
+cronie= lo uso para scripts automaticos como el de cambio de fondo y estilos en librewolf; terminales; waybar y un par de cositas mas
+
+Instalacion rapida (si ya se, me debes lavida):
+
+sudo pacman -S dunst hyprpaper python-pywal cronie kitty mpv pipewire pipewire-pulse thunar waybar
+paru -S librewolf codium 
+
+IMPORTANTE HDP:
+Acordate de darle permisos a los scripts porque si no, no va a cambiar una mrd:
+chmod +x ~/.config/hypr/wallpaper.sh
+chmod +x ~/.config/hypr/AutoWallpaper.sh
+
+En el script de wallpaper.sh esta la mayor parte de la magia, alli podes elegir que programa se ejecuta o que comando ejecuta cada programa,
+tene en cuenta que si no pones un ''&'' al final estas diciendole al programa: ''Espera hasta que este programa se cierre para abrirte''
+el de AutoWallpaper ni se te ocurra tocarlo de no ser que quieras sufrir, ah, si, tambien puedes abrir el ~/hypr/hyprland.conf,
+alli encontraras cosas como los ''exec-once'' es ordenarle a un programa que se ejecute de manera inmediata al inicio del sistema,
+tambien las ''bind'', que sirven como macros, binde significa algo como: repeti esta tecla hasta que la suelte, bindl no me acuerdo
+la verdad, por arriba encontraras los valores de las ventanas, la opacidad, nitidez, difuminado (si, yo tambien crei que eran lo mismo)
+y podras modificarlas, abajo del todo estan las windowrule, son las que use para que al abrir librewolf te vayas al workspace 3, por ejemplo.
+
+Para encender cronie:
+
+EDITOR=nano crontab -e
+
+escribi ahi adentro: 01 08,20 * * * /home/uriel/.config/hypr/cambio_turno.sh (no me seas burro, pone tu user no el mio)
+
+ctrl + O 
+enter
+ctrl + X
+
+sudo systemctl enable --now cronie
+systemctl status cronie
+
+listo, creo que no me falta nada (mentira, me falta media wiki) pero no me la acuerdo, hala, arreglatelas
